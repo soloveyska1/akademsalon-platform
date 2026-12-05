@@ -1,0 +1,118 @@
+.dg-consent[hidden] { display: none !important; }
+.dg-consent {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 950;
+  box-sizing: border-box;
+  width: min(calc(100vw - 32px), 392px);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #1e1c1a;
+  background: #f7f4ee;
+  border: 1px solid #c9c2b6;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(24, 20, 16, 0.16);
+  font: 400 14px/1.45 "Onest", system-ui, -apple-system, sans-serif;
+  text-align: left;
+}
+[data-theme="dark"] .dg-consent {
+  color: #f0ede6;
+  background: #1b1a20;
+  border-color: #3a3745;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.dg-consent p {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.dg-consent a {
+  color: #462fa0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+[data-theme="dark"] .dg-consent a {
+  color: #bfb2ff;
+}
+.dg-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dg-consent-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font: 500 14px/1.2 "Onest", system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  flex: 1 1 auto;
+  text-align: center;
+}
+.dg-consent-btn--allow {
+  color: #ffffff;
+  background: #5136b5;
+  border: 1px solid #5136b5;
+}
+.dg-consent-btn--allow:hover {
+  background: #422a99;
+}
+[data-theme="dark"] .dg-consent-btn--allow {
+  color: #12101a;
+  background: #cfc4ff;
+  border-color: #cfc4ff;
+}
+[data-theme="dark"] .dg-consent-btn--allow:hover {
+  background: #e1daff;
+}
+.dg-consent-btn--deny {
+  color: #2b2824;
+  background: transparent;
+  border: 1px solid #aba396;
+}
+.dg-consent-btn--deny:hover {
+  background: rgba(30, 28, 26, 0.06);
+}
+[data-theme="dark"] .dg-consent-btn--deny {
+  color: #e4e0d8;
+  border-color: #545063;
+}
+[data-theme="dark"] .dg-consent-btn--deny:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dg-consent :focus-visible,
+.dg-cookie-settings:focus-visible {
+  outline: 3px solid #5136b5;
+  outline-offset: 2px;
+}
+[data-theme="dark"] .dg-consent :focus-visible,
+[data-theme="dark"] .dg-cookie-settings:focus-visible {
+  outline-color: #cfc4ff;
+}
+.dg-cookie-settings {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .dg-consent {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .dg-consent.dg-consent--lifted {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+@media print {
+  .dg-consent { display: none !important; }
+}
