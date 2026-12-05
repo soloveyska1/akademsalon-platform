@@ -1,0 +1,33 @@
+.search-consent-choice[hidden] { display: none !important; }
+.search-consent-choice {
+  box-sizing: border-box;
+  width: min(100%, 70rem);
+  margin: 1rem auto;
+  padding: .8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1.2rem;
+  color: #24281e;
+  background: #f3f5ed;
+  border: 1px solid #79806e;
+  border-radius: .65rem;
+  font: 400 .9375rem/1.45 system-ui, sans-serif;
+  text-align: left;
+}
+.search-consent-choice p { flex: 1 1 18rem; margin: 0; color: inherit; font: inherit; }
+.search-consent-choice a { color: #263d19; text-decoration: underline; }
+.search-consent-choice div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.search-consent-choice button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  color: #24281e;
+  background: #fff;
+  border: 1px solid #68735e;
+  border-radius: .4rem;
+  font: inherit;
+  cursor: pointer;
+}
+.search-consent-choice :focus-visible, .search-cookie-settings:focus-visible { outline: 3px solid #566aba; outline-offset: 2px; }
+.search-cookie-settings { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
