@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "workstream_id": "WS-4e6044b7e9994205a6aa8dc0cf0dfc1a",
+  "slug": "december-search",
+  "status": "active",
+  "branch": "codex/december-search-20261205",
+  "base_sha": "bd726ba1c95f56dbbc8c33e2c2050400196c1441",
+  "result_sha": null,
+  "outcome_ids": [
+    "OUT-007"
+  ],
+  "write_owner": "codex",
+  "scope": {
+    "write": [
+      {
+        "path": "docs/brain/workstreams/WS-4e6044b7e9994205a6aa8dc0cf0dfc1a/HANDOFF.md",
+        "match": "exact"
+      },
+      {
+        "path": "scripts/december-search",
+        "match": "tree"
+      }
+    ],
+    "read": []
+  },
+  "semantic_scope": [
+    {
+      "access": "write",
+      "key": "journey:december-search-entry"
+    }
+  ],
+  "proof_command_ids": [
+    "brain:test",
+    "brain:validate"
+  ],
+  "manifest_revision": 1,
+  "base_manifest_hash": null
+}
