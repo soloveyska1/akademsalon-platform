@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Release 309 — Automated Chrome CDP Visual & Interactive Verification Suite
- * Runs directly on SaloonBot against live https://akademsalon.ru/
+ * Release 310 — Automated Chrome CDP Visual & Interactive Verification Suite
+ * Verifies 100% authentic home-v4 soul + live UX ergonomics across Light, Dark, and 390px Mobile.
  */
 
 import { spawn } from "node:child_process";
@@ -9,13 +9,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 const SITE = "https://akademsalon.ru/";
-const OUT_DIR = "/tmp/r309_after";
-const PORT = 9239;
-const PROFILE = "/tmp/chrome-r309-profile";
+const OUT_DIR = "/tmp/r310_after";
+const PORT = 9240;
+const PROFILE = "/tmp/chrome-r310-profile";
 
 fs.rmSync(OUT_DIR, { recursive: true, force: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.rmSync(PROFILE, { recursive: true, force: true });
+try { fs.rmSync(PROFILE, { recursive: true, force: true }); } catch {}
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
@@ -119,7 +119,7 @@ async function ensureImagesLoaded(cdp) {
       return r.width > 0 || r.height > 0 || img.getAttribute('loading') !== 'lazy';
     });
     await Promise.all(imgs.map(img => {
-      if (img.complete) return Promise.resolve();
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
       return new Promise(res => {
         img.addEventListener('load', res, { once: true });
         img.addEventListener('error', res, { once: true });
@@ -127,7 +127,7 @@ async function ensureImagesLoaded(cdp) {
       });
     }));
   })()`);
-  const broken = await cdp.eval(`(() => {
+  return await cdp.eval(`(() => {
     return Array.from(document.querySelectorAll('img'))
       .filter(i => {
         const st = getComputedStyle(i);
@@ -135,7 +135,6 @@ async function ensureImagesLoaded(cdp) {
       })
       .map(i => i.getAttribute('src'));
   })()`);
-  return broken;
 }
 
 async function scrollAndSnap(cdp, selector, fileName, offset = 78) {
@@ -146,13 +145,12 @@ async function scrollAndSnap(cdp, selector, fileName, offset = 78) {
     window.scrollTo({ top: y, left: 0, behavior: "instant" });
   })()`);
   await sleep(220);
-  // Trigger any lazy images now in view
   await cdp.eval(`(async () => {
     const imgs = Array.from(document.querySelectorAll('img')).filter(i => {
       const r = i.getBoundingClientRect();
       return r.top < window.innerHeight + 200 && r.bottom > -200;
     });
-    await Promise.all(imgs.map(i => i.complete ? Promise.resolve() : new Promise(res => {
+    await Promise.all(imgs.map(i => (i.complete && i.naturalWidth > 0) ? Promise.resolve() : new Promise(res => {
       i.addEventListener('load', res, { once: true });
       i.addEventListener('error', res, { once: true });
       setTimeout(res, 2000);
@@ -202,21 +200,19 @@ async function main() {
     });
 
     let loadP = cdp.waitForLoad();
-    await cdp.send("Page.navigate", { url: SITE + "?r309=" + Date.now() });
+    await cdp.send("Page.navigate", { url: SITE + "?r310=" + Date.now() });
     await loadP;
-    await sleep(500);
+    await sleep(550);
 
     let brokenLight = await ensureImagesLoaded(cdp);
     if (brokenLight.length > 0) {
-      // One reload in case cold Chrome threw transient cert verifier blip
       loadP = cdp.waitForLoad();
       await cdp.send("Page.reload", { ignoreCache: true });
       await loadP;
-      await sleep(500);
+      await sleep(550);
       brokenLight = await ensureImagesLoaded(cdp);
     }
 
-    // Ensure Light theme explicitly
     await cdp.eval(`(() => {
       document.documentElement.removeAttribute('data-theme');
       localStorage.setItem('salon-theme', 'light');
@@ -224,24 +220,49 @@ async function main() {
     await sleep(200);
 
     const lightShots = [
-      [null, "after_00_hero_1440_light.png", 0],
-      [".hv-trust", "after_01_trust_stage_1440_light.png", 86],
-      ["#reviews", "after_02_voices_1440_light.png", 86],
-      [".hv-steps", "after_03_steps_1440_light.png", 86],
-      ["#calc", "after_04_calc_1440_light.png", 82],
-      [".hv-terms", "after_05_terms_1440_light.png", 86],
-      [".hv-samples", "after_06_samples_1440_light.png", 86],
-      [".hv-faq", "after_07_faq_1440_light.png", 86],
-      [".hv-final", "after_08_final_1440_light.png", 86],
-      [".hv-catalog", "after_09_catalog_footer_1440_light.png", 86],
+      [null, "r310_00_hero_1440_light.png", 0],
+      [".hv-trust", "r310_01_trust_stage_1440_light.png", 86],
+      ["#reviews", "r310_02_voices_1440_light.png", 86],
+      [".hv-steps", "r310_03_steps_1440_light.png", 86],
+      ["#calc", "r310_04_calc_1440_light.png", 76],
+      [".hv-terms", "r310_05_terms_1440_light.png", 86],
+      [".hv-samples", "r310_06_samples_1440_light.png", 86],
+      [".hv-faq", "r310_07_faq_1440_light.png", 86],
+      [".hv-final", "r310_08_final_1440_light.png", 86],
+      [".hv-catalog", "r310_09_catalog_footer_1440_light.png", 86],
     ];
     for (const [sel, name, off] of lightShots) {
       await scrollAndSnap(cdp, sel, name, off);
     }
 
-    // Collect desktop geometry & interactive checks
-    await cdp.eval("window.scrollTo(0, 0)");
-    await sleep(250);
+    // Also test expanding 'Другие работы' in #calc to prove sticky dock stays visible!
+    await cdp.eval(`(() => {
+      const more = document.querySelector('#calc-form .calc-more');
+      if (more) more.open = true;
+      const el = document.querySelector('#calc');
+      const y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 76));
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    })()`);
+    await sleep(220);
+    await cdp.screenshot("r310_04b_calc_expanded_1440_light.png");
+    const expandedCalcDockCheck = await cdp.eval(`(() => {
+      const p = document.querySelector('[data-calc-price]')?.getBoundingClientRect();
+      const tg = document.querySelector('[data-calc-tg]')?.getBoundingClientRect();
+      const ord = document.querySelector('[data-calc-order]')?.getBoundingClientRect();
+      return {
+        priceBottom: p ? Math.round(p.bottom) : null,
+        tgBottom: tg ? Math.round(tg.bottom) : null,
+        orderBottom: ord ? Math.round(ord.bottom) : null,
+        dockVisibleIn900WhenExpanded: Boolean(p && tg && ord && p.bottom <= 900 && tg.bottom <= 900 && ord.bottom <= 900),
+      };
+    })()`);
+    await cdp.eval(`(() => {
+      const more = document.querySelector('#calc-form .calc-more');
+      if (more) more.open = false;
+    })()`);
+
+    await cdp.eval(`window.scrollTo({ top: 0, left: 0, behavior: "instant" })`);
+    await sleep(200);
 
     const desktopMetrics = await cdp.eval(`(() => {
       const rect = (s) => {
@@ -255,6 +276,9 @@ async function main() {
           width: Math.round(r.width),
         };
       };
+      const listik = document.querySelector('.hv-listik');
+      const listikRect = listik ? listik.getBoundingClientRect() : null;
+      const legendRect = document.querySelector('.hv-legend')?.getBoundingClientRect() || null;
       const catSummary = document.querySelector('.hv-catalog details.hv-dir-group > summary');
       const catAfter = catSummary ? getComputedStyle(catSummary, '::after').content : null;
       const voices = Array.from(document.querySelectorAll('#reviews .hv-voice'));
@@ -272,6 +296,13 @@ async function main() {
         docHeight: document.documentElement.scrollHeight,
         overflowX: document.documentElement.scrollWidth - window.innerWidth,
         cssLoaded: Array.from(document.styleSheets).some(s => (s.href || '').includes('salon-home-v5.css')),
+        heroListik: {
+          present: Boolean(listik),
+          naturalWidth: listik ? listik.naturalWidth : 0,
+          bottom: listikRect ? Math.round(listikRect.bottom) : null,
+          legendTop: legendRect ? Math.round(legendRect.top) : null,
+          gapToLegendPx: (listikRect && legendRect) ? Math.round(legendRect.top - listikRect.bottom) : null,
+        },
         sections: {
           hero: rect('.hv-hero'),
           trust: rect('.hv-trust'),
@@ -296,7 +327,7 @@ async function main() {
       };
     })()`);
 
-    // Check #calc single-viewport fit (controls + price + CTA all inside 1440x900)
+    // Check #calc asymmetric split + live-price dock in 1440x900 viewport
     await cdp.eval(`(() => {
       const el = document.querySelector('#calc');
       const y = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 76));
@@ -310,17 +341,20 @@ async function main() {
         const r = el.getBoundingClientRect();
         return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) };
       };
-      const ctrl = vr('.calc-controls');
+      const copy = vr('.hv-calc-copy');
+      const form = vr('#calc-form');
       const term = vr('.calc-term');
       const price = vr('[data-calc-price]');
       const orderBtn = vr('[data-calc-order]');
       const tgBtn = vr('[data-calc-tg]');
       return {
-        ctrl,
+        copy,
+        form,
         term,
         price,
         orderBtn,
         tgBtn,
+        asymmetricLeftRightSplit: Boolean(copy && form && form.left > copy.right),
         allInViewport900: Boolean(
           term && price && orderBtn && tgBtn &&
           term.bottom <= 900 &&
@@ -328,7 +362,6 @@ async function main() {
           orderBtn.top >= 0 && orderBtn.bottom <= 900 &&
           tgBtn.top >= 0 && tgBtn.bottom <= 900
         ),
-        sideBySide: Boolean(ctrl && price && price.left > ctrl.right - 20),
       };
     })()`);
 
@@ -343,7 +376,6 @@ async function main() {
       await new Promise(r => setTimeout(r, 450));
       const checked = Boolean(document.querySelector('#calc-form input[name="work"][value="diplom"]')?.checked);
       const afterPrice = priceEl ? priceEl.textContent.trim() : null;
-      // Switch back to course so Dark/Mobile screenshots show default state
       const course = document.querySelector('#calc-form input[name="work"][value="course"]');
       if (course) {
         course.checked = true;
@@ -361,12 +393,13 @@ async function main() {
     await sleep(300);
 
     const darkShots = [
-      [null, "after_00_hero_1440_dark.png", 0],
-      ["#reviews", "after_02_voices_1440_dark.png", 86],
-      [".hv-steps", "after_03_steps_1440_dark.png", 86],
-      ["#calc", "after_04_calc_1440_dark.png", 76],
-      [".hv-samples", "after_06_samples_1440_dark.png", 86],
-      [".hv-catalog", "after_09_catalog_footer_1440_dark.png", 86],
+      [null, "r310_00_hero_1440_dark.png", 0],
+      [".hv-trust", "r310_01_trust_stage_1440_dark.png", 86],
+      ["#reviews", "r310_02_voices_1440_dark.png", 86],
+      [".hv-steps", "r310_03_steps_1440_dark.png", 86],
+      ["#calc", "r310_04_calc_1440_dark.png", 76],
+      [".hv-samples", "r310_06_samples_1440_dark.png", 86],
+      [".hv-catalog", "r310_09_catalog_footer_1440_dark.png", 86],
     ];
     for (const [sel, name, off] of darkShots) {
       await scrollAndSnap(cdp, sel, name, off);
@@ -387,20 +420,21 @@ async function main() {
     loadP = cdp.waitForLoad();
     await cdp.send("Page.reload", { ignoreCache: true });
     await loadP;
-    await sleep(450);
+    await sleep(500);
     await ensureImagesLoaded(cdp);
     await cdp.eval(`window.scrollTo({ top: 0, left: 0, behavior: "instant" })`);
     await sleep(200);
 
     const mobileShots = [
-      [null, "after_00_hero_390.png", 0],
-      [".hv-hero-prices", "after_00b_hero_prices_390.png", 72],
-      [".hv-trust", "after_01_trust_390.png", 68],
-      ["#reviews", "after_02_voices_390.png", 68],
-      [".hv-steps", "after_03_steps_390.png", 68],
-      ["#calc", "after_04_calc_390.png", 68],
-      [".hv-final", "after_08_final_390.png", 68],
-      [".hv-catalog", "after_09_catalog_390.png", 68],
+      [null, "r310_00_hero_390.png", 0],
+      [".hv-hero-prices", "r310_00b_hero_prices_390.png", 72],
+      [".hv-scene", "r310_00c_hero_scene_390.png", 72],
+      [".hv-trust", "r310_01_trust_390.png", 68],
+      ["#reviews", "r310_02_voices_390.png", 68],
+      [".hv-steps", "r310_03_steps_390.png", 68],
+      ["#calc", "r310_04_calc_390.png", 68],
+      [".hv-final", "r310_08_final_390.png", 68],
+      [".hv-catalog", "r310_09_catalog_390.png", 68],
     ];
     for (const [sel, name, off] of mobileShots) {
       await scrollAndSnap(cdp, sel, name, off);
@@ -455,6 +489,7 @@ async function main() {
       pageErrors: cdp.pageErrors,
       desktop: desktopMetrics,
       calcViewportCheck,
+      expandedCalcDockCheck,
       heroPickCheck,
       mobile: mobileMetrics,
     };

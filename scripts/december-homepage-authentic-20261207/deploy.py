@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Atomic release309 deploy script with publish -> rollback -> forward verification
+Atomic release310 deploy script with publish -> rollback -> forward verification
 and SHA-256 readback checks against live https://akademsalon.ru.
 """
 
