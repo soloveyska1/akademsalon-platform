@@ -39,18 +39,18 @@ body.salon-special .svx-main.svx-lilac {
   --svx-before-bar: #b8add6;
 }
 body.salon-special .svx-main.svx-rose {
-  --svx-accent: #f2dbe4;
-  --svx-accent-border: #e3c3d0;
-  --svx-accent-shadow: #f2dbe4;
-  --svx-accent-ink: #221c33;
-  --svx-accent-muted: #483842;
-  --svx-deep: #8b4561;
-  --svx-tint: #f2dbe4;
-  --svx-tint-soft: #faf0f4;
-  --svx-tint-border: #e3c3d0;
-  --svx-tint-ink: #221c33;
-  --svx-tint-muted: #483842;
-  --svx-before-bar: #c89ba2;
+  --svx-accent: #e1ecfb;
+  --svx-accent-border: #c5d9f4;
+  --svx-accent-shadow: #dce8fa;
+  --svx-accent-ink: #1a2438;
+  --svx-accent-muted: #3b4a66;
+  --svx-deep: #2b5096;
+  --svx-tint: #e1ecfb;
+  --svx-tint-soft: #f3f7fe;
+  --svx-tint-border: #c8daf4;
+  --svx-tint-ink: #1a2438;
+  --svx-tint-muted: #3b4a66;
+  --svx-before-bar: #9fb2cc;
 }
 body.salon-special .svx-main.svx-mint {
   --svx-accent: #dcebcf;
@@ -85,18 +85,18 @@ html[data-theme="dark"] body.salon-special .svx-main.svx-lilac {
   --svx-before-bar: #7968a8;
 }
 html[data-theme="dark"] body.salon-special .svx-main.svx-rose {
-  --svx-accent: #36222c;
-  --svx-accent-border: #613c4e;
-  --svx-accent-shadow: #4f2f3f;
-  --svx-accent-ink: #fdf2f6;
-  --svx-accent-muted: #ebd0dc;
-  --svx-deep: #f0b6cd;
-  --svx-tint: #36222c;
-  --svx-tint-soft: #2a1c24;
-  --svx-tint-border: #613c4e;
-  --svx-tint-ink: #fdf2f6;
-  --svx-tint-muted: #ebd0dc;
-  --svx-before-bar: #a46a81;
+  --svx-accent: #1d293e;
+  --svx-accent-border: #384e73;
+  --svx-accent-shadow: #283854;
+  --svx-accent-ink: #eef4fc;
+  --svx-accent-muted: #c2d2ea;
+  --svx-deep: #9fc2fb;
+  --svx-tint: #1d293e;
+  --svx-tint-soft: #172133;
+  --svx-tint-border: #384e73;
+  --svx-tint-ink: #eef4fc;
+  --svx-tint-muted: #c2d2ea;
+  --svx-before-bar: #60789e;
 }
 html[data-theme="dark"] body.salon-special .svx-main.svx-mint {
   --svx-accent: #1f2e24;
