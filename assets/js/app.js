@@ -7,6 +7,7 @@
    ============================================================ */
 (function () {
   'use strict';
+  var ASSISTANT_ONLY = !!document.currentScript?.hasAttribute('data-salon-assistant-only');
   var docEl = document.documentElement;
   docEl.classList.add('has-js');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,17 +29,17 @@
      Так одна геометрия телефона побеждает поздние локальные правила
      главной, каталога, кабинета и конфигуратора. */
   (function mobileEdition() {
-    if (document.querySelector('link[data-mobile-edition]')) return;
+    if (ASSISTANT_ONLY || document.querySelector('link[data-mobile-edition]')) return;
     var link = document.createElement('link');
     var source = document.currentScript && document.currentScript.src;
     link.rel = 'stylesheet';
     link.media = 'screen and (max-width:920px)';
     link.setAttribute('data-mobile-edition', '1');
     try {
-      link.href = source ? new URL('../css/mobile.css?v=20260806shell123&glass=20260804glass1', source).href
-        : 'assets/css/mobile.css?v=20260806shell123&glass=20260804glass1';
+      link.href = source ? new URL('../css/mobile.css?v=production-59f998595ea5&glass=20260804glass1', source).href
+        : 'assets/css/mobile.css?v=production-59f998595ea5&glass=20260804glass1';
     } catch (e) {
-      link.href = 'assets/css/mobile.css?v=20260806shell123&glass=20260804glass1';
+      link.href = 'assets/css/mobile.css?v=production-59f998595ea5&glass=20260804glass1';
     }
     document.head.appendChild(link);
   })();
@@ -60,7 +61,7 @@
       { id: 'vak',        label: 'Научная статья ВАК',               base: 18000,  prices: { diagnostic: 3000, editing: 12000, support: 18000 } },
       { id: 'scopus',     label: 'Статья Scopus / Web of Science',   base: 35000,  prices: { diagnostic: 5000, editing: 22000, support: 35000 } },
       { id: 'rinc',       label: 'Научная статья РИНЦ',              base: 9000,   prices: { diagnostic: 2500, editing: 7000,  support: 9000 } },
-      { id: 'self',       label: 'Реферат или эссе',                 base: 2500,   prices: { diagnostic: 2500, editing: 2500,  support: 2500 } }
+      { id: 'self',       label: 'Реферат или эссе',                 base: 2500,   prices: { diagnostic: 1500, editing: 2500,  support: 2500 } }
     ],
     disciplines: [
       { id: 'hum',  label: 'Гуманитарные / экономика',                 k: 1.0 },
@@ -225,7 +226,7 @@
      мастера), type: chips|text|textarea, opts, ph (placeholder), req. */
   window.SalonServices = [
     { id:'plan', label:'Разбор задачи и плана', from:3000, unit:'', code:'pl', fixed:true,
-      desc:'Разберём требования, предложим логику глав и план самостоятельной работы. Если продолжите сопровождение, стоимость разбора зачтём полностью.',
+      desc:'Разберём требования, предложим логику глав и план самостоятельной работы. Если продолжишь сопровождение, стоимость разбора зачтём полностью.',
       priceFor:function(a){ return (a.work === 'master' || a.work === 'candidate') ? 5000 : 3000; },
       ask:[
         { id:'work', label:'Для какой работы нужен план?', short:'Работа', type:'chips', req:true,
@@ -243,24 +244,24 @@
           ph:'Объём, число глав, пожелания научного руководителя — всё, что уже известно.' }
       ] },
     { id:'ai',    label:'Проверка и редактура текста после ИИ', from:2500, unit:'',       code:'ai',
-      desc:'Проверим логику, фактические утверждения и связь с доступными источниками, затем внесём видимые редакторские правки. Для оценки нужны исходный текст, исходный запрос к ИИ и сведения об источниках; без обещаний обойти детекторы.',
+      desc:'Проверим логику, фактические утверждения и связь с доступными источниками, затем внесём видимые редакторские правки. Приложи текст; если сохранились запрос к ИИ и список источников — добавь их, это ускорит оценку. Без обещаний обойти детекторы.',
       ask:[
         { id:'vol', label:'Объём текста', short:'Объём', type:'chips', req:true,
           opts:['До 20 страниц','20–60 страниц','Больше 60'] },
-        { id:'prompt', label:'Какой исходный запрос был дан ИИ?', short:'Исходный prompt', type:'textarea', req:true,
-          ph:'Вставьте исходный запрос без персональных данных. Он нужен, чтобы увидеть, где ответ мог уйти от задачи.' },
-        { id:'sources', label:'Какие источники использованы или заявлены в тексте?', short:'Источники', type:'textarea', req:true,
-          ph:'Ссылки, список литературы или честно: «источники не указаны / неизвестны».' }
+        { id:'prompt', label:'Исходный запрос к ИИ, если сохранился', short:'Исходный prompt', type:'textarea',
+          ph:'Вставь запрос без персональных данных — так быстрее увидим, где ответ ушёл от задачи. Можно пропустить.' },
+        { id:'sources', label:'Источники в тексте, если есть', short:'Источники', type:'textarea',
+          ph:'Ссылки или список литературы, если они не в приложенном файле. Если источников нет — оставь поле пустым.' }
       ] },
     { id:'review',label:'Полный разбор черновика',  from:2500, unit:'',       code:'rv',
-      desc:'Проверим структуру и доказательность вашего черновика, объясним каждое замечание и расставим исправления по приоритету.',
+      desc:'Проверим структуру и доказательность твоего черновика, объясним каждое замечание и расставим исправления по приоритету.',
       ask:[
         { id:'work', label:'Что за работа?', short:'Работа', type:'chips',
           opts:['Курсовая','Диплом / ВКР','Магистерская','Другое'] },
         { id:'when', label:'Когда защита или сдача?', short:'Защита', type:'text', ph:'Например, «20 июля»' }
       ] },
     { id:'tutor', label:'Репетиторство и консультации',      from:3000, unit:' / час', code:'tu',
-      desc:'Индивидуальные занятия и разбор темы: методология, оформление, подготовка к сдаче — по вашему запросу.',
+      desc:'Индивидуальные занятия и разбор темы: методология, оформление, подготовка к сдаче — по твоему запросу.',
       ask:[
         { id:'fmt', label:'Формат', short:'Формат', type:'chips',
           opts:['Разовая консультация','Серия занятий','Пока не решил(а)'] },
@@ -268,16 +269,16 @@
           ph:'Предмет, тема, что вызывает сложность' }
       ] },
     { id:'norm',  label:'Оформление по методичке · нормоконтроль', from:5000, unit:'', code:'nm',
-      desc:'Приведём ваш материал к требованиям методички и ГОСТ, составим лист технических несоответствий.',
+      desc:'Приведём твой материал к требованиям методички и ГОСТ, составим лист технических несоответствий.',
       ask:[
         { id:'guide', label:'Методичка на руках?', short:'Методичка', type:'chips',
           opts:['Да, приложу файлом','Нет — оформляем по ГОСТ'] },
         { id:'vol', label:'Объём работы', short:'Объём', type:'text', ph:'Примерно, в страницах' }
       ] },
     { id:'defense', label:'Подготовка к выступлению и защите', from:6000, unit:'', code:'df',
-      desc:'На основе вашего готового текста поможем собрать слайды и тезисы выступления, проведём репетицию вопросов.',
+      desc:'На основе твоего готового текста поможем собрать слайды и тезисы выступления, проведём репетицию вопросов.',
       ask:[
-        { id:'when', label:'Когда защита?', short:'Защита', type:'text', req:true, ph:'Дата или «через 2 недели»' },
+        { id:'when', label:'Когда защита?', short:'Защита', type:'text', ph:'Дата, «через 2 недели» или пока без даты' },
         { id:'len', label:'Регламент доклада', short:'Регламент', type:'chips',
           opts:['5 минут','7 минут','10 минут','Не знаю'] }
       ] },
@@ -299,15 +300,15 @@
             { value:'ai', label:'Черновик после ИИ' },
             { value:'comments', label:'Версия с замечаниями' }
           ] },
-        { id:'when', label:'Когда официальная сдача или защита?', short:'Дата защиты', type:'text', req:true,
+        { id:'when', label:'Когда официальная сдача или защита?', short:'Дата защиты', type:'text',
           ph:'Например: «20 июня» или «через три недели»' },
         { id:'focus', label:'Что вызывает наибольшее сомнение?', short:'Фокус проверки', type:'textarea',
           ph:'Источники, данные, метод, выводы, ответы на вопросы — можно написать своими словами.' }
       ] },
-    { id:'defensepack', label:'Пакет «К защите»: оформление + выступление', from:9500, unit:'', code:'dp',
-      desc:'Нормоконтроль вашего текста, помощь со слайдами и тезисами, затем репетиция защиты. По отдельности — 11 000 ₽.',
+    { id:'defensepack', label:'Комплект «К защите»: оформление + выступление', from:9500, unit:'', code:'dp',
+      desc:'Нормоконтроль твоего текста, помощь со слайдами и тезисами, затем репетиция защиты. По отдельности — 11 000 ₽.',
       ask:[
-        { id:'when', label:'Когда защита?', short:'Защита', type:'text', req:true, ph:'Дата или «через 2 недели»' }
+        { id:'when', label:'Когда защита?', short:'Защита', type:'text', ph:'Дата, «через 2 недели» или пока без даты' }
       ] }
     ,
     { id:'psychologyvip', label:'ВКР по психологии · полный проект', from:91000, unit:'', code:'pv', fixed:true,
@@ -420,9 +421,19 @@
   /* Один fail-closed путь для внутренних и внешних analytics page labels.
      Список намеренно exact: синтаксически красивый, но неизвестный Nginx 404
      pathname всё равно может содержать имя или токен и обязан стать /other. */
-  var ANALYTICS_PAGE_LIST = '404.html 50x.html about.html academic-integrity.html admin-covers.html admin.html audit-temy-vkr.html avtorskiy-zakaz.html check.html configurator.html consent-analytics.html consent-marketing.html consent-publication.html consent-request.html consent.html dashboard.html deposit.html diplomnaya-po-ekonomike.html diplomnaya-po-psihologii.html diplomnaya-po-yurisprudencii.html diplomnaya-rabota.html dorabotka-otcheta-po-praktike.html dosie-nauchruka.html expertise.html gift.html guarantees.html guide-antiplagiat-ai.html guide-apellyaciya.html guide-dnevnik-praktiki.html guide-harakteristika-s-praktiki.html guide-kursovaya-za-nedelyu.html guide-normocontrol.html guide-obekt-predmet-cel-zadachi.html guide-otchet-po-praktike.html guide-otzyv-rukovoditelya-vkr.html guide-prakticheskaya-chast-kursovoy.html guide-prezentaciya-k-zashchite.html guide-prilozheniya-po-gost.html guide-recenziya-na-vkr.html guide-rech-na-zashchitu.html guide-rinc-statya.html guide-skolko-stoit-diplomnaya.html guide-skolko-stoit-kursovaya.html guide-spisok-literatury.html guide-temy-vkr.html guide-titulnyj-list.html guide-vkr-struktura.html guide-vvedenie-kursovoy.html guide-zaklyuchenie-kursovoy.html guide-zaklyuchenie-vkr.html guide-zashchita-diploma.html index.html kandidatskaya-dissertaciya.html knowledge.html komissiya-0.html kursovaya-po-ekonomike.html kursovaya-po-informatike.html kursovaya-po-menedzhmentu.html kursovaya-po-pedagogike.html kursovaya-po-psihologii.html kursovaya-po-yurisprudencii.html kursovaya-rabota.html loyalty.html magisterskaya-dissertaciya.html maintenance.html nauchnaya-statya.html normokontrol-vkr.html oferta.html offline.html oplaceno.html oplata.html otchet-po-praktike.html plan.html plus.html privacy.html priyomnaya.html prolog.html proverka-istochnikov-vkr.html razbor-zamechaniy-nauchruka.html redaktura-posle-ii.html referat.html referral.html refunds.html requisites.html reviews.html services.html specifikaciya.html start.html tariffs.html terms.html tools.html vedenie.html zayavka.html';
+  var ANALYTICS_PAGE_LIST = 'benefits.html samples.html 404.html 50x.html about.html academic-integrity.html admin-covers.html admin.html audit-temy-vkr.html avtorskiy-zakaz.html check.html configurator.html consent-analytics.html consent-marketing.html consent-publication.html consent-request.html consent.html dashboard.html deposit.html diplomnaya-po-ekonomike.html diplomnaya-po-psihologii.html diplomnaya-po-yurisprudencii.html diplomnaya-rabota.html dorabotka-otcheta-po-praktike.html dosie-nauchruka.html expertise.html gift.html guarantees.html guide-antiplagiat-ai.html guide-apellyaciya.html guide-dnevnik-praktiki.html guide-harakteristika-s-praktiki.html guide-kursovaya-za-nedelyu.html guide-normocontrol.html guide-obekt-predmet-cel-zadachi.html guide-otchet-po-praktike.html guide-otzyv-rukovoditelya-vkr.html guide-prakticheskaya-chast-kursovoy.html guide-prezentaciya-k-zashchite.html guide-prilozheniya-po-gost.html guide-recenziya-na-vkr.html guide-rech-na-zashchitu.html guide-rinc-statya.html guide-skolko-stoit-diplomnaya.html guide-skolko-stoit-kursovaya.html guide-spisok-literatury.html guide-temy-vkr.html guide-titulnyj-list.html guide-vkr-struktura.html guide-vvedenie-kursovoy.html guide-zaklyuchenie-kursovoy.html guide-zaklyuchenie-vkr.html guide-zashchita-diploma.html index.html kandidatskaya-dissertaciya.html knowledge.html komissiya-0.html kursovaya-po-ekonomike.html kursovaya-po-informatike.html kursovaya-po-menedzhmentu.html kursovaya-po-pedagogike.html kursovaya-po-psihologii.html kursovaya-po-yurisprudencii.html kursovaya-rabota.html loyalty.html magisterskaya-dissertaciya.html maintenance.html nauchnaya-statya.html normokontrol-vkr.html oferta.html offline.html oplaceno.html oplata.html otchet-po-praktike.html plan.html plus.html privacy.html priyomnaya.html prolog.html proverka-istochnikov-vkr.html razbor-zamechaniy-nauchruka.html redaktura-posle-ii.html referat.html referral.html refunds.html requisites.html reviews.html services.html specifikaciya.html start.html tariffs.html terms.html tools.html vedenie.html zayavka.html';
   var ANALYTICS_PAGE_MAP = {};
   ANALYTICS_PAGE_LIST.split(' ').forEach(function (name) { ANALYTICS_PAGE_MAP[name] = true; });
+  var METRIKA_PAGE_LIST = '404.html 50x.html about.html academic-integrity.html admin-covers.html admin.html audit-temy-vkr.html avtorskiy-zakaz.html benefits.html check.html configurator.html consent-analytics.html consent-marketing.html consent-publication.html consent-request.html consent.html dashboard.html deposit.html diplomnaya-po-ekonomike.html diplomnaya-po-finansam.html diplomnaya-po-informatike.html diplomnaya-po-logopedii.html diplomnaya-po-marketingu.html diplomnaya-po-menedzhmentu.html diplomnaya-po-pedagogike.html diplomnaya-po-psihologii.html diplomnaya-po-yurisprudencii.html diplomnaya-rabota.html dorabotka-kursovoy.html dorabotka-otcheta-po-praktike.html dorabotka-vkr.html dosie-nauchruka.html esse-na-zakaz.html expertise.html generator-spiska-literatury-gost.html generator-titulnogo-lista-gost.html gift.html guarantees.html guide-antiplagiat-ai.html guide-apellyaciya.html guide-dnevnik-praktiki.html guide-harakteristika-s-praktiki.html guide-kursovaya-za-nedelyu.html guide-normocontrol.html guide-obekt-predmet-cel-zadachi.html guide-otchet-po-praktike.html guide-otzyv-rukovoditelya-vkr.html guide-prakticheskaya-chast-kursovoy.html guide-prezentaciya-k-zashchite.html guide-prilozheniya-po-gost.html guide-recenziya-na-vkr.html guide-rech-na-zashchitu.html guide-rinc-statya.html guide-skolko-stoit-diplomnaya.html guide-skolko-stoit-kursovaya.html guide-spisok-literatury.html guide-temy-vkr.html guide-titulnyj-list.html guide-vkr-struktura.html guide-vvedenie-kursovoy.html guide-zaklyuchenie-kursovoy.html guide-zaklyuchenie-vkr.html guide-zashchita-diploma.html index.html kalkulyator-rechi-zashchity-vkr.html kandidatskaya-dissertaciya.html knowledge.html komissiya-0.html konstruktor-vvedeniya-vkr.html kontrolnaya-rabota.html kursovaya-po-ekonomike.html kursovaya-po-finansam.html kursovaya-po-gmu.html kursovaya-po-informatike.html kursovaya-po-marketingu.html kursovaya-po-menedzhmentu.html kursovaya-po-pedagogike.html kursovaya-po-psihologii.html kursovaya-po-yurisprudencii.html kursovaya-rabota.html loyalty.html magisterskaya-dissertaciya.html magisterskaya-po-ekonomike.html magisterskaya-po-psihologii.html magisterskaya-po-yurisprudencii.html maintenance.html nauchnaya-statya.html normokontrol-vkr.html oferta.html offline.html oplaceno.html oplata.html otchet-po-praktike.html plan.html plus.html podgotovka-k-zashchite-vkr.html preddiplomnaya-praktika.html privacy.html priyomnaya.html prolog.html proverka-istochnikov-vkr.html razbor-zamechaniy-nauchruka.html redaktura-posle-ii.html referat.html referral.html refunds.html requisites.html reviews.html samples.html services.html shop.html specifikaciya.html start.html tariffs.html terms.html tools.html vedenie.html zakazat-vkr-ekaterinburg.html zakazat-vkr-kazan.html zakazat-vkr-moskva.html zakazat-vkr-novosibirsk.html zakazat-vkr-spb.html zayavka.html';
+  var METRIKA_PAGE_MAP = {};
+  METRIKA_PAGE_LIST.split(' ').forEach(function (name) { METRIKA_PAGE_MAP[name] = true; });
+  function metrikaPage(value) {
+    var path = String(value || '/');
+    if (path !== path.toLowerCase()) return '/';
+    if (path === '/') return path;
+    var name = path.charAt(0) === '/' ? path.slice(1) : '';
+    return METRIKA_PAGE_MAP[name] === true ? path : '/';
+  }
   function analyticsPage(value) {
     var path = String(value || '/');
     if (path !== path.toLowerCase()) return '/other';
@@ -458,7 +469,8 @@
   }
 
   var ANALYTICS_EVENT_MAP = {};
-  ('cta_click tg_open config_open step_view submit_attempt submit_fail first_input ' +
+  'studio_start studio_result studio_useful studio_not_useful studio_saved studio_restored studio_help_opened'.split(' ').forEach(function(name){ANALYTICS_EVENT_MAP[name]=true;});
+  ('cta_click tg_open config_open step_view submit_attempt submit_fail first_input validation_error ' +
     'case_bridge_open case_route_inferred case_step_view case_recommend_view ' +
     'case_route_confirm case_route_change case_submit_ready case_route_ready ' +
     'case_route_uncertain case_route_blocked case_prompt_start ' +
@@ -480,12 +492,13 @@
     return raw;
   }
   function analyticsCta(name, value) {
+    if(name.indexOf('studio_')===0)return value==='review_studio'?'review_studio':'';
     var raw = String(value == null ? '' : value).trim().toLowerCase();
     if (name === 'tg_open') return analyticsExact(raw, /^telegram_(?:bot|human|channel)$/, 32);
     if (name === 'cta_click') {
       return analyticsExact(raw, /^(?:contact_sheet|configurator(?::(?:pl|ai|rv|tu|nm|df|k0|dp|au))?)$/, 32);
     }
-    if (name === 'config_open' || name === 'submit_attempt' || name === 'first_input') {
+    if (name === 'config_open' || name === 'submit_attempt' || name === 'first_input' || name === 'validation_error') {
       return analyticsExact(raw, /^(?:calculator|service:(?:pl|ai|rv|tu|nm|df|k0|dp|au))$/, 32);
     }
     if (name === 'step_view') return analyticsExact(raw, /^step_[1-4]$/, 16);
@@ -794,6 +807,7 @@
     var vtBusy = false;
     function current() { return docEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
     function apply(mode, persist) {
+      if (window.SalonEaseTheme) mode = window.SalonEaseTheme.apply(mode, persist);
       docEl.setAttribute('data-theme', mode);
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.setAttribute('content', THEME_BG[mode]);
@@ -810,7 +824,8 @@
       docEl.querySelectorAll('[data-theme-glyph]').forEach(function (g) {
         g.setAttribute('data-theme-icon', mode === 'dark' ? 'light' : 'dark');
       });
-      if (persist) { try { localStorage.setItem('salon_theme', mode); } catch (e) {} }
+      if (persist && !window.SalonEaseTheme) { try { localStorage.setItem('salon_theme', mode); } catch (e) {} }
+      if (window.SalonEaseTheme && m) m.setAttribute('content', mode === 'dark' ? '#211c2b' : '#f5f3ed');
       try {
         window.dispatchEvent(new CustomEvent('salon:theme-change', { detail: { theme: mode } }));
       } catch (e) {}
@@ -854,7 +869,7 @@
     /* если пользователь не выбирал тему вручную — следуем за системной */
     if (window.matchMedia) {
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
-      var onSys = function () { var saved; try { saved = localStorage.getItem('salon_theme'); } catch (e) {}
+      var onSys = function () { if (window.SalonEaseTheme) return; var saved; try { saved = localStorage.getItem('salon_theme'); } catch (e) {}
         if (!saved) apply(mq.matches ? 'dark' : 'light', false); };
       if (mq.addEventListener) mq.addEventListener('change', onSys);
       else if (mq.addListener) mq.addListener(onSys);
@@ -874,6 +889,7 @@
      ============================================================ */
   (function marginalia() {
     'use strict';
+    if (ASSISTANT_ONLY) return;
     var S = window.Salon || (window.Salon = {});
     var docEl = document.documentElement;
     var here = (location.pathname.split('/').pop() || 'index.html');
@@ -1697,6 +1713,7 @@
 
   /* ---------------- Скип-линк + #main ---------------- */
   (function () {
+    if (ASSISTANT_ONLY) return;
     var main = document.querySelector('main') || document.querySelector('section');
     if (main && !main.id) main.id = 'main';
     var skip = document.querySelector('.skip-link, .workspace-skip-link');
@@ -2374,7 +2391,7 @@
      бренд · Цены · Гарантии · Отзывы · Клуб · Полезные материалы · тема · «Рассчитать» · «Меню».
      На главной «Рассчитать» ведёт к смете на странице, дальше — в конфигуратор. */
   /* админка — рабочий стол мастера: маркетинговый каркас сайта там ни к чему */
-  var CHROME_OFF = here === 'admin.html' || here === 'admin-mock.html';
+  var CHROME_OFF = ASSISTANT_ONLY || here === 'admin.html' || here === 'admin-mock.html' || document.body.classList.contains('salon-workspace');
   if (!CHROME_OFF && !document.querySelector('.site-header')) {
     var header = document.createElement('header');
     var accountChrome = document.body.classList.contains('is-account-route');
@@ -2855,7 +2872,7 @@
       })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ID, 'ym');
       window.ym(ID, 'init', {
         ssr: true, webvisor: false, clickmap: true,
-        referrer: safeReferrer(), url: location.origin + analyticsPage(location.pathname),
+        referrer: safeReferrer(), url: location.origin + metrikaPage(location.pathname),
         accurateTrackBounce: true, trackLinks: true
       });
     }
@@ -3509,7 +3526,7 @@
   var CABINET_DEMO_PREVIEW = false;
   try {
     var demoName = new URLSearchParams(location.search).get('demo');
-    CABINET_DEMO_PREVIEW = (location.pathname.split('/').pop() === 'dashboard.html') &&
+    CABINET_DEMO_PREVIEW = (/^dashboard(?:\.html)?$/.test(location.pathname.split('/').pop())) &&
       (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ||
        /\.saymoon\.chatgpt\.site$/.test(location.hostname)) &&
       (demoName === 'alexey' || demoName === 'alexey-vk' || demoName === 'entry');
@@ -4234,3 +4251,27 @@
       });
   });
 })();
+
+/* The helper starts only after an explicit question; no background chat calls. */
+(function mountSalonAssistant(){
+  if(/^admin/.test(location.pathname.split('/').pop())||document.body.classList.contains('salon-workspace')||(window.parent!==window&&new URLSearchParams(location.search).get('assistant')==='1'))return;
+  function mount(){
+    if(document.querySelector('script[data-salon-assistant]'))return;
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/css/salon-assistant.css?v=review21120260911';document.head.append(css);
+    const js=document.createElement('script');js.src='/assets/js/salon-assistant.js?v=review21120260911';js.dataset.salonAssistant='true';document.body.append(js);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+
+/* Public analytics fallback: missing page tags must not create measurement holes. */
+function loadPublicAnalytics(){
+  const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  if(loadPublicAnalytics.started||!window.Salon||window.parent!==window||/^admin/.test(page)||['dashboard.html','zayavka.html','oplaceno.html','offline.html'].includes(page)||document.querySelector('script[data-salon-assistant-only]')||document.querySelector('script[src*="assets/js/analytics-v2.js"]'))return;
+  loadPublicAnalytics.started=true;
+  const load=src=>new Promise(resolve=>{const s=document.createElement('script');s.src=src;s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.append(s);});
+  const attribution=document.querySelector('script[src*="assets/js/analytics-attribution-v2.js"]');
+  // A present static attribution tag executes in document order before DOMContentLoaded.
+  return (attribution?Promise.resolve(true):load('/assets/js/analytics-attribution-v2.js?v=review21120260911')).then(ok=>ok?load('/assets/js/analytics-v2.js?v=review21120260911'):false);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadPublicAnalytics,{once:true});else loadPublicAnalytics();
+/* End public analytics fallback. */
