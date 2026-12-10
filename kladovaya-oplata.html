@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="manifest" href="/manifest.webmanifest?v=seo-20260911-v1" /><meta name="mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="default" /><meta name="apple-mobile-web-app-title" content="Академсалон" />
+<title>Оплата услуги Кладовой — Академический Салон</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="referrer" content="no-referrer" />
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20260806release119&amp;r=690d17f8aa89d3f7" />
+<link rel="stylesheet" href="assets/css/styles.css?v=20260806release119&amp;wax=20260804wax1&amp;glass=20260804glass1&amp;r=478320178b9c923f" />
+<link rel="stylesheet" href="assets/css/polish15-operations.css?v=20260806release119&amp;story=20260804story2&amp;sheen=20260804sheen1&amp;canvas=20260804canvas1&amp;pay=20260804pay1&amp;r=0ebac008c77d3041" />
+
+<meta name="theme-color" content="#5136b5">
+<script src="assets/js/salon-ease-preferences.js?v=ease-20260924-v1&amp;r=5a942a9aa3bc2c70"></script>
+<link rel="stylesheet" href="assets/css/salon-direct.css?v=20260909direct1&amp;r=60e94bbabba28619">
+<link rel="stylesheet" href="assets/css/salon-experience.css?v=header198&amp;r=ff3fd15756f8f015"><link rel="preload" href="assets/fonts/v4/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/ds-shell.css?v=ds-shell-20261030-1"><link rel="stylesheet" href="assets/css/ds-header.css?v=ds-header-20261119-nav3"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/seo-20260911/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="/assets/img/seo-20260911/icon-180.png" sizes="180x180"><meta property="og:image" content="https://akademsalon.ru/assets/img/seo-20260911/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Академический Салон — Оплата услуги Кладовой"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akademsalon.ru/assets/img/seo-20260911/og-home.png"><link rel="stylesheet" href="assets/css/salon-ease.css?v=ease-20260924-v1&amp;r=a67fa9394ef705e0"><link rel="stylesheet" href="assets/css/salon-reading.css?v=reading-20260924-v1&amp;r=738299ca23596473"><style>
+/* kladovaya-pay:20261031-v1 — страница оплаты услуги Кладовой на каркасе oplaceno.html (p15-operations). */
+.p15-operations.kp-page { align-content: start; gap: 22px; }
+.p15-operations.kp-page .system-card { width: min(100%, 680px); place-items: stretch; text-align: left; }
+.p15-operations.kp-page .system-card h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; }
+.p15-operations.kp-page .system-card h1:focus { outline: none; }
+.p15-operations.kp-page .system-card > p:not(.eyebrow) { max-width: none; font-size: 15px; line-height: 1.55; }
+.p15-operations.kp-page .system-card__facts small { font-size: 11px; }
+.p15-operations.kp-page .system-card__facts strong { font-size: 14px; line-height: 1.35; }
+.kp-form { display: grid; gap: 10px; margin-top: 26px; }
+.kp-form label[for] { color: var(--op-ink); font-size: 14px; font-weight: 600; }
+.kp-form input[type="email"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  color: var(--op-ink);
+  background: var(--op-sheet);
+  border: 1px solid var(--op-muted); /* граница поля — не тоньше 3:1 к фону и в тёмной теме */
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+}
+.kp-form input[aria-invalid="true"] { border-color: var(--op-wax-text, var(--op-wax)); border-width: 2px; }
+.kp-form input[type="email"]:focus-visible,
+.kp-check input:focus-visible { outline: 2px solid var(--op-wax-text, var(--op-wax)); outline-offset: 2px; }
+.kp-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 6px; color: var(--op-ink); font-size: 14px; line-height: 1.5; cursor: pointer; }
+.kp-check input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--op-wax-text, var(--op-wax)); }
+.kp-hint { margin: 0; color: var(--op-muted); font-size: 13px; line-height: 1.5; }
+.kp-error { margin: 0; color: var(--op-wax-text, var(--op-wax)); font-size: 14px; font-weight: 600; }
+.kp-error:empty { margin-top: -10px; } /* пустой не занимает места, но остаётся в дереве для дикторов */
+.kp-form .button { width: 100%; min-height: 50px; justify-content: center; margin-top: 6px; font-size: 16px; }
+.kp-form .button[disabled] { opacity: .7; cursor: progress; }
+.kp-actions { flex-wrap: wrap; }
+.kp-spec {
+  width: min(100%, 680px);
+  padding: clamp(24px, 4vw, 44px);
+  color: var(--op-ink);
+  background: var(--op-sheet);
+  border: 1px solid var(--op-line);
+}
+.kp-spec h2 { margin: 0; font-size: 24px; }
+.kp-edition { margin: 10px 0 0; color: var(--op-muted); font-size: 13px; line-height: 1.55; }
+.kp-spec dl { display: grid; grid-template-columns: minmax(130px, 190px) 1fr; gap: 12px 20px; margin: 20px 0 0; }
+.kp-spec dt { color: var(--op-ink); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.kp-spec dd { margin: 0; color: var(--op-muted); font-size: 14px; line-height: 1.55; }
+.kp-card a, .kp-spec a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 640px) {
+  .kp-spec dl { grid-template-columns: 1fr; gap: 4px; }
+  .kp-spec dd + dt { margin-top: 10px; }
+}
+/* печать и «Сохранить как PDF» — сохраняемая Спецификация (п. 3.3 Оферты): заказ, тариф, срок и условия */
+@media print {
+  .site-header, .site-footer, .kp-form, .kp-actions { display: none !important; }
+  .kp-card, .kp-spec { border: 0; box-shadow: none; padding: 0; }
+}
+</style>
+<style>.kp-spec[aria-labelledby="kpSpecTitle"]{display:none}</style></head>
+<body class="salon-experience experience-legacy p15-operations p15-system p15-standalone"><a class="skip-link" href="#main">К содержанию</a><header class="site-header salon-header" data-site-header><div class="sh-inner"><a class="sh-brand" href="/" aria-label="Академический Салон — главная"><svg class="sh-emblem" viewBox="0 0 44 48" fill="none" aria-hidden="true"><path d="M8 6h24v35H8z" fill="currentColor" opacity=".17" transform="rotate(-9 20 24)"/><path d="M10 3h19l9 9v32H10z" fill="currentColor"/><path d="M29 3v9h9" fill="white" opacity=".35"/><path d="M17 25c0-7 13-7 13 0v9m-1-8c-14-2-13 11-1 6" stroke="var(--sh-mark-ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="34" r="1.4" fill="var(--sh-mark-ink)"/></svg><span class="sh-wordmark"><span>Академический</span><strong>Салон<span>.</span></strong></span></a><nav class="sh-nav" aria-label="Основная навигация"><a href="services.html">Работы и цены</a><a href="samples.html">Примеры</a><a class="sh-reviews" href="reviews.html">Отзывы</a><a href="benefits.html">Выгоды</a><a href="knowledge.html">Библиотека</a></nav><div class="sh-actions"><a class="sh-account" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Кабинет</span></a><a class="sh-tg" href="https://t.me/academicsaloon" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram" data-tg-cta="header"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.5zM9.4 13.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.7-4.5z"/></svg></a><a class="sh-order" href="configurator.html">Заказать <span class="sh-order-long">работу</span><span aria-hidden="true">↗</span></a><button type="button" class="search-button sh-quick-search" aria-label="Поиск по сайту" title="Поиск по сайту" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><details class="sh-menu"><summary class="sh-menu-trigger"><span>Меню</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div class="sh-panel" id="salon-menu-panel"><div class="sh-panel-heading"><div><h2 id="salon-menu-title">Найди своё.</h2></div><button class="sh-close" type="button" data-sh-close aria-label="Закрыть меню" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><button type="button" class="search-button sh-search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Что ищешь?</span><span class="sh-search-hint">Работу, услугу или ответ</span><span aria-hidden="true">↗</span></button><a class="sh-search-fallback" href="knowledge.html">Найти материал в библиотеке ↗</a><a class="sh-mobile-order" href="configurator.html">Собрать заказ <span aria-hidden="true">↗</span></a><div class="sh-panel-body"><nav class="sh-groups" aria-label="Все разделы"><div><h3>Работа</h3><a href="services.html">Работы и цены</a><a href="samples.html">Примеры работ</a><a href="reviews.html">Отзывы</a><a href="about.html">О мастерской</a></div><div><h3>Всё по делу</h3><a href="oplata.html">Оплата и этапы</a><a href="guarantees.html">Условия и гарантии</a><a href="priyomnaya.html">Задать вопрос</a><a href="dashboard.html">Личный кабинет</a></div><div><h3>Больше возможностей</h3><a href="benefits.html">Все выгоды</a><a href="plus.html">Подписка «Салон+»</a><a href="gift.html">Подарить сертификат</a><a href="knowledge.html">Библиотека</a><a href="tools.html">Инструменты для учёбы</a></div></nav><aside class="sh-start"><strong>Целиком.<br>По частям.<br><em>Как тебе нужно.</em></strong><p>Выбери работу и срок.<br>Состав и цена — до оплаты.</p><a class="sh-start-order" href="configurator.html">Собрать заказ <span aria-hidden="true">↗</span></a><a class="sh-start-tg" href="https://t.me/academicsaloon" target="_blank" rel="noopener" data-tg-cta="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 3.2 2.9 10.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.3-1.5zM9.4 13.2l8.6-5.4c.4-.3.8-.1.5.2l-7.1 6.4-.3 3.3-1.7-4.5z"/></svg>Написать в Telegram</a></aside></div><div class="sh-panel-bottom"><a href="https://t.me/kladovaya_gipsr" target="_blank" rel="noopener noreferrer"><span class="sh-family-mark" aria-hidden="true">к.</span><span>Кладовая ГИПСР <small>Наш второй проект</small></span><span aria-hidden="true">↗</span></a></div></div></details></div></div></header>
+<main class="p15-operations system-page system-page--payment kp-page" id="main">
+  <section class="system-card kp-card" aria-labelledby="kpTitle">
+    <p class="eyebrow">Академический Салон · для студентов Кладовой ГИПСР</p>
+    <h1 id="kpTitle" data-kp-title tabindex="-1">Оплата услуги Кладовой</h1>
+    <p data-kp-lead role="status">Загружаем данные заказа…</p>
+    <div class="system-card__facts kp-facts" data-kp-facts hidden>
+      <span><small>Тариф</small><strong data-kp-variant></strong></span>
+      <span><small>Заказ</small><strong data-kp-order></strong></span>
+      <span><small>Ссылка действует до</small><strong data-kp-until></strong></span>
+    </div>
+    <form class="kp-form" data-kp-form hidden novalidate>
+      <label for="kpEmail">Почта для чека</label>
+      <input id="kpEmail" name="email" type="email" inputmode="email" autocomplete="email"
+             autocapitalize="off" spellcheck="false" maxlength="120" required aria-invalid="false"
+             aria-describedby="kpEmailHint kpError">
+      <p class="kp-hint" id="kpEmailHint">Чек об оплате пришлёт Robokassa на эту почту.</p>
+      <label class="kp-check">
+        <input type="checkbox" name="accept" required data-kp-accept>
+        <span>Принимаю <a href="oferta.html" target="_blank" rel="noopener">оферту</a> (ред. 3.2) и условия
+          услуги ниже. Как Салон хранит почту и данные оплаты — в
+          <a href="privacy.html" target="_blank" rel="noopener">Политике</a>.</span>
+      </label>
+      <p class="kp-error" id="kpError" data-kp-error role="alert"></p>
+      <button class="button button--primary" type="submit" data-kp-pay>Оплатить</button>
+      <p class="kp-hint">Карта или СБП на странице Robokassa. Получатель — Семёнов С. Ю., самозанятый
+        (Академический Салон). После оплаты касса вернёт вас к выбранной услуге.</p>
+    </form>
+    <div class="system-card__actions kp-actions" data-kp-actions hidden>
+      <a class="button button--primary" data-kp-bot href="https://t.me/kladovoygipsrbot">Открыть бота Кладовой</a>
+      <button class="button button--text" type="button" data-kp-retry hidden>Попробовать ещё раз</button>
+    </div>
+  </section>
+  <section class="kp-spec" aria-labelledby="kpSpecTitle">
+    <h2 id="kpSpecTitle">Условия услуги</h2>
+    <p class="kp-edition">Спецификация позиции «Исправление оформления» (ID format_fix), ред. 1.0 от 31 октября
+      2026 г. Действует вместе с <a href="oferta.html">Публичной офертой</a> ред. 3.2 и
+      <a href="privacy.html">Политикой обработки персональных данных</a> ред. 3.1. Акцепт — оплата на этой
+      странице (п. 1.11 и 3.3 Оферты); номер заказа, тариф и срок ссылки — выше.</p>
+    <dl>
+      <dt>Исполнитель</dt>
+      <dd>Семёнов Семён Юрьевич, плательщик НПД, ИНН 212885750445 (Академический Салон). Кладовая ГИПСР —
+        проект того же Исполнителя: её бот @kladovoygipsrbot принимает файл, исправляет его программой
+        Исполнителя и присылает результат. Соисполнители не привлекаются. Адрес для претензий — раздел 16
+        Оферты.</dd>
+      <dt>Режим и цель</dt>
+      <dd>Режим А1 (п. 1.4 и 2.2 Оферты) — техническое оформление: привести оформление учебной работы
+        Заказчика к требованиям положения института для вида работы, выбранного в боте.</dd>
+      <dt>Исходный файл</dt>
+      <dd>Тот .docx, по которому бот выдал ссылку на оплату (номер заказа — выше). Один файл, один этап.
+        Новая версия файла — новый заказ.</dd>
+      <dt>Что исправляется</dt>
+      <dd>Лист А4 и поля. Основной текст: шрифт и кегль, межстрочный интервал и интервалы между абзацами,
+        отступ первой строки, выравнивание по ширине. Заголовки: полужирные, без точки в конце, по ширине
+        с отступа; главные — прописными буквами и с новой страницы. Подписи — по образцу «Таблица 1 –
+        Название». В таблицах — шрифт; в списках и списке литературы — шрифт, кегль и интервал. Номера
+        страниц, без номера на титуле; переносы — как требует положение.</dd>
+      <dt>Что не меняется</dt>
+      <dd>Слова и порядок текста — кроме регистра букв в главных заголовках, точки в конце заголовков и
+        вида подписей. Титульный лист (поля у него могут смениться вместе со всем разделом), оглавление
+        (номера страниц в нём Word предложит обновить при открытии), приложения, раскладка таблиц и
+        списков, рисунки, формулы, сноски, выделения в тексте. Проверка на заимствования и нормоконтроль
+        не входят.</dd>
+      <dt>Критерии соответствия</dt>
+      <dd>Параметры из списка «Что исправляется» соответствуют положению института для выбранного вида
+        работы. Что именно поправит в вашем файле, бот показал в сообщении с кнопкой оплаты; полный список
+        правок придёт вместе с файлом.</dd>
+      <dt>Результат, срок, передача</dt>
+      <dd>Исправленный .docx и список правок — в боте, после того как касса подтвердит оплату: обычно за
+        несколько минут, не позднее 24 часов.</dd>
+      <dt>Цена</dt>
+      <dd>Твёрдая, 100% предоплата: 290 ₽ — курсовая, НПР, отчёт по практике, самостоятельная работа;
+        390 ₽ — ВКР. Оплата — деньгами на этой странице. Бонусы и промокоды к этой позиции не применяются.
+        Сертификат или депозит Салона зачтём по просьбе — напишите на support@akademsalon.ru до оплаты
+        (разделы 14 и 14а Оферты).</dd>
+      <dt>Срок предложения</dt>
+      <dd>Ссылка на оплату действует 24 часа с момента выдачи ботом.</dd>
+      <dt>Чек</dt>
+      <dd>Позиция чека — «Исправление оформления учебной работы (файл .docx), заказ …», без НДС (НПД). Чек
+        формирует Robokassa и присылает на указанную почту (п. 5.3 Оферты).</dd>
+      <dt>Доработки</dt>
+      <dd>Бесплатно — устранение недостатка (раздел 9 Оферты). Исправление по другим требованиям или для
+        другого вида работы — новый заказ.</dd>
+      <dt>Если что-то не так</dt>
+      <dd>Бот не смог исправить файл или файл не пришёл за 24 часа — вернём всю сумму туда, откуда платили:
+        если бот сообщил об ошибке — сами, иначе по вашему сообщению, не позднее 10 дней (п. 10.5 Оферты).
+        Правки в файле не совпадают с обещанным списком — бесплатно исправим ещё раз или вернём всю сумму,
+        на ваш выбор; остальные права по ст. 29 Закона о защите прав потребителей сохраняются (раздел 9
+        Оферты). Написать: support@akademsalon.ru или Telegram @academicsaloon.</dd>
+      <dt>Права на работу</dt>
+      <dd>Остаются за Заказчиком. Техническая правка не создаёт авторства Исполнителя и не передаёт прав
+        (п. 8.1 Оферты).</dd>
+      <dt>Файл и данные</dt>
+      <dd>Файл обрабатывает бот Кладовой по её
+        <a href="https://studkladovaya.ru/about/privacy">политике конфиденциальности</a>; почту и данные
+        оплаты Салон хранит по своей Политике.</dd>
+      <dt>Не гарантируется</dt>
+      <dd>Принятие работы кафедрой, нормоконтролем или руководителем и соответствие требованиям, которые не
+        выбраны в боте (п. 2.4 и 7.1 Оферты).</dd>
+    </dl>
+  </section>
+<section class="kp-spec" data-listik-spec hidden aria-labelledby="listikSpecTitle">
+  <h2 id="listikSpecTitle">Условия пакета ЛистикGPT</h2>
+  <p class="kp-edition">Спецификация «ЛистикGPT», ред. 1.0 от 5 ноября 2026 г. Позиции listik_20 и listik_60.
+    Действует вместе с <a href="oferta.html">офертой ред. 3.2</a> и <a href="privacy.html">политикой ред. 3.1</a>.
+    Номер заказа, выбранный пакет, цена и срок предложения показаны выше. Оплата означает принятие этих условий.</p>
+  <dl>
+    <dt>Исполнитель и услуга</dt>
+    <dd>Семёнов Семён Юрьевич, плательщик НПД, ИНН 212885750445 (Академический Салон).
+      Автоматизированная информационная и учебная помощь в Кладовой ГИПСР, режим А1: поиск материалов,
+      пояснения, разбор вопросов и доступных новостей с помощью ИИ. Ответы создаёт программа ЛистикGPT;
+      личная консультация специалиста и выполнение работы на заказ в пакет не входят.</dd>
+    <dt>Цена и объём</dt>
+    <dd>20 ответов — 399 ₽; 60 ответов — 899 ₽. Одна позиция, 100% предоплата в рублях через Robokassa.
+      Без подписки, автопродления и последующих списаний. Чек придёт на указанную почту.
+      Бонусы и промокоды к этой позиции не применяются. Зачёт сертификата или депозита — по запросу до оплаты.</dd>
+    <dt>Активация и срок</dt>
+    <dd>Пакет привязан к Telegram-аккаунту, через который вы вошли на сайт перед покупкой.
+      Общий остаток доступен на studkladovaya.ru и в @kladovoygipsrbot. Активация после подтверждения
+      кассы, обычно за несколько минут, не позднее 24 часов. С этого момента пакет действует 30 дней.
+      По истечении срока доступ к оставшимся ответам прекращается. Новая покупка не продлевает старый пакет.</dd>
+    <dt>Как расходуется квота</dt>
+    <dd>Один завершённый ответ Листика — одна единица; каждое уточнение расходует новую единицу.
+      Ошибка сервиса и неполный резервный ответ не списываются. Сначала расходуется оплаченный пакет
+      с ближайшим сроком окончания. Затем доступны до 3 бесплатных ответов за календарный месяц по Москве,
+      пока есть общий бесплатный бюджет сервиса. Оплаченные пакеты от него не зависят.</dd>
+    <dt>Ограничения</dt>
+    <dd>Один запрос одновременно, до 6 запросов за 10 минут. Очень объёмный вопрос может потребовать
+      сокращения или отдельного уточнения. Листик может ошибаться: проверяйте источники и важные сведения.
+      Не гарантируются оценка за работу, полнота закрытых архивов или безошибочность ответа.
+      Покупка не даёт права выдавать чужую работу за свою. Материалы и другие функции Кладовой
+      доступны по своим обычным правилам.</dd>
+    <dt>Сбои, отказ и возврат</dt>
+    <dd>От пакета можно отказаться в любое время без объяснения причины. До использования возвращается
+      вся сумма; после начала — оплаченная стоимость неиспользованных ответов пропорционально их количеству.
+      Если пакет не активирован за 24 часа, вернём всю оплату. Если сервис остановлен, восстановим доступ
+      с продлением срока на время сбоя либо вернём стоимость неиспользованной части по вашему выбору.
+      Недостатки услуги рассматриваются по разделу 9 оферты; обязательные права потребителя сохраняются.
+      Заявление с номером заказа: support@akademsalon.ru или Telegram @thisissaymoon. Возврат тем же способом
+      не позднее 10 календарных дней, если закон не требует более короткого срока. Пароль и коды входа не нужны.</dd>
+    <dt>Данные и источники</dt>
+    <dd>Вопросы и найденные фрагменты обрабатываются ИИ через Yandex AI Studio. Не отправляйте пароли,
+      коды входа и чужие конфиденциальные сведения. Учёт квоты хранит идентификатор аккаунта, заказ,
+      сроки и число ответов; касса — почту для чека и данные платежа.
+      Подробнее — в <a href="https://studkladovaya.ru/about/privacy">политике Кладовой</a> и политике Салона.</dd>
+  </dl>
+</section>
+
+</main>
+<script>
+(function () {
+  'use strict';
+  // kladovaya-pay:20261031-v1 — оплата услуги Кладовой по подписанной ссылке из бота.
+  // Подпись, срок и цену проверяет только сервер; здесь — показ и переход в Robokassa.
+  var BOT = 'https://t.me/kladovoygipsrbot';
+  var ORDER = /^k[a-z0-9]{10}$/;
+  var FIELDS = ['o', 'p', 'a', 'e', 's'];
+  var AGAIN = 'Пришлите работу боту ещё раз (/check) — он проверит её и даст новую ссылку.';
+  var OURS = 'Это ошибка на нашей стороне — напишите на support@akademsalon.ru, разберёмся.';
+  var LATER = 'Попробуйте через несколько минут. Не заработает — напишите на support@akademsalon.ru.';
+  var MESSAGES = {
+    link_invalid: ['Ссылка повреждена или неполная', 'Откройте её ещё раз из сообщения бота. Не поможет — ' +
+      'пришлите работу боту заново (/check), он даст новую ссылку.'],
+    link_expired: ['Ссылка устарела', 'Ссылка на оплату действует сутки. ' + AGAIN],
+    price_mismatch: ['Цена в ссылке не совпадает с текущей', OURS],
+    order_mismatch: ['Ссылка не подходит к заказу', OURS],
+    already_paid: ['Уже оплачено', 'Этот заказ оплачен. Файл пришлёт бот — вернитесь в него.'],
+    too_many_attempts: ['Слишком много попыток оплаты', 'По этому заказу создано слишком много счетов. ' + AGAIN],
+    checkout_closed: ['Оплата временно недоступна', LATER],
+    not_configured: ['Оплата временно недоступна', LATER]
+  };
+  var FALLBACK = ['Сервер не ответил', 'Попробуйте ещё раз через минуту. Не получится — вернитесь в бота ' +
+    'или напишите на support@akademsalon.ru.'];
+  // повтор тут не поможет: нужна новая ссылка или разбор на нашей стороне
+  var FINAL = ['link_invalid', 'link_expired', 'price_mismatch', 'order_mismatch', 'already_paid', 'too_many_attempts'];
+  var $ = function (selector) { return document.querySelector(selector); };
+  var title = $('[data-kp-title]');
+  var lead = $('[data-kp-lead]');
+  var facts = $('[data-kp-facts]');
+  var form = $('[data-kp-form]');
+  var pay = $('[data-kp-pay]');
+  var error = $('[data-kp-error]');
+  var email = $('#kpEmail');
+  var accept = $('[data-kp-accept]');
+  var actions = $('[data-kp-actions]');
+  var botLink = $('[data-kp-bot]');
+  var retry = $('[data-kp-retry]');
+  var params = new URLSearchParams(location.search);
+  var link = {};
+  FIELDS.forEach(function (key) { link[key] = params.get(key) || ''; });
+  var payLabel = 'Оплатить';
+  var isListik = /^listik_(20|60)$/.test(link.p);
+  var LISTIK = 'https://studkladovaya.ru/listik';
+  if (isListik) {
+    BOT = LISTIK;
+    botLink.textContent = 'Вернуться к Листику';
+    AGAIN = 'Откройте страницу Листика и выберите пакет заново.';
+    MESSAGES.link_invalid = ['Ссылка повреждена или неполная', AGAIN];
+    MESSAGES.link_expired = ['Ссылка устарела', AGAIN];
+    MESSAGES.too_many_attempts = ['Слишком много попыток оплаты', OURS];
+    MESSAGES.already_paid = ['Уже оплачено', 'После подтверждения кассы пакет появится в вашей общей квоте.'];
+  }
+
+  function rub(value) { return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+
+  function until(unix) {
+    try {
+      return new Date(unix * 1000).toLocaleString('ru-RU', {
+        timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+      }) + ' МСК';
+    } catch (e) { return ''; }
+  }
+
+  function state(heading, text, options) {
+    options = options || {};
+    title.textContent = heading;
+    lead.textContent = text;
+    form.hidden = !options.form;
+    facts.hidden = !options.form;
+    actions.hidden = !!options.form || !!options.busy;
+    retry.hidden = !options.retry;
+    if (options.bot) botLink.href = options.bot;
+    if (options.focus) title.focus();
+  }
+
+  function fail(code, focus) {
+    var message = MESSAGES[code] || FALLBACK;
+    var bot = !isListik && code === 'already_paid' && ORDER.test(link.o) ? BOT + '?start=paid_' + link.o : BOT;
+    state(message[0], message[1], { bot: bot, retry: FINAL.indexOf(code) < 0, focus: focus });
+  }
+
+  function request(url, init) {
+    init = init || {};
+    init.credentials = 'omit'; // сессия Салона здесь не нужна, а с ней сработала бы CSRF-защита
+    init.cache = 'no-store';
+    init.headers = Object.assign({ Accept: 'application/json' }, init.headers || {});
+    return fetch(url, init).then(function (response) {
+      var broken = { ok: false, error: 'http_' + response.status };
+      return response.json().then(function (data) {
+        return data && typeof data === 'object' ? data : broken;
+      }, function () { return broken; });
+    }, function () { return { ok: false, error: 'network' }; });
+  }
+
+  function load() {
+    state('Оплата услуги Кладовой', 'Проверяем заказ…', { busy: true });
+    request('/api/kladovaya/pay/quote?' + new URLSearchParams(link).toString()).then(function (data) {
+      if (!data.ok) { fail(data.error); return; }
+      if (isListik && data.edition !== 'listik 1.0') { fail('not_configured'); return; }
+      $('[data-listik-spec]').hidden = !isListik;
+      $('#kpSpecTitle').closest('section').style.display = isListik ? 'none' : 'block';
+      if (data.state === 'paid') {
+        state('Уже оплачено', isListik ? 'Заказ ' + data.order + ' оплачен. Пакет появится в общей квоте после подтверждения кассы; обычно это несколько минут.' : 'Заказ ' + data.order + ' оплачен. Файл пришлёт бот — вернитесь в него.', { bot: data.bot });
+        return;
+      }
+      $('[data-kp-variant]').textContent = data.variant;
+      $('[data-kp-order]').textContent = data.order;
+      $('[data-kp-until]').textContent = until(data.expires_at);
+      payLabel = 'Оплатить ' + rub(data.amount);
+      pay.textContent = payLabel;
+      pay.disabled = false;
+      if (isListik) {
+        state(data.title + ' — ' + rub(data.amount),
+          'Пакет на 30 дней с момента активации. Общий остаток для сайта и бота, привязанный к вашему входу через Telegram. Разовая оплата, без автосписаний.', {form: true});
+        return;
+      }
+      state('Исправление оформления — ' + rub(data.amount),
+        'Поправим поля, шрифт, интервалы, отступы, заголовки, подписи и номера страниц в вашем .docx — бот ' +
+        'Кладовой пришлёт исправленный файл и список правок, как только касса подтвердит оплату.',
+        { form: true });
+    });
+  }
+
+  function showError(text, field) {
+    error.textContent = text;
+    email.setAttribute('aria-invalid', field === email ? 'true' : 'false');
+    (field || pay).focus();
+  }
+
+  function clearError() {
+    error.textContent = '';
+    email.setAttribute('aria-invalid', 'false');
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (pay.disabled) return;
+    clearError();
+    var address = email.value.trim();
+    if (!address) { showError('Укажите почту — на неё придёт чек.', email); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(address)) {
+      showError('Проверьте почту — похоже, в адресе опечатка.', email);
+      return;
+    }
+    if (!accept.checked) { showError('Отметьте, что принимаете условия.', accept); return; }
+    pay.disabled = true;
+    pay.textContent = 'Переходим в Robokassa…';
+    var body = Object.assign({}, link, { email: address, accept: true });
+    request('/api/kladovaya/pay/checkout', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (data) {
+      if (data.ok && /^https:\/\/auth\.robokassa\.ru\//.test(data.url)) { location.assign(data.url); return; }
+      pay.disabled = false;
+      pay.textContent = payLabel;
+      if (data.error === 'email_invalid') { showError('Проверьте почту — похоже, в адресе опечатка.', email); return; }
+      if (data.error === 'accept_required') { showError('Отметьте, что принимаете условия.', accept); return; }
+      if (FINAL.indexOf(data.error) >= 0 || data.error === 'checkout_closed' || data.error === 'not_configured') {
+        fail(data.error, true);
+        return;
+      }
+      // касса или сервер не ответили: форма с почтой остаётся, нажать ещё раз безопасно
+      var again = ' Нажмите «Оплатить» ещё раз через минуту — двойной оплаты не будет.';
+      if (data.error === 'network') {
+        showError('Нет связи с сервером. Проверьте интернет и нажмите «Оплатить» ещё раз — двойной оплаты не будет.');
+      } else {
+        showError((data.error === 'provider_unavailable' ? 'Касса не ответила.' : 'Сервер не ответил.') + again);
+      }
+    });
+  });
+
+  retry.addEventListener('click', load);
+  email.addEventListener('input', clearError);
+  accept.addEventListener('change', clearError);
+  // вернулись из Robokassa кнопкой «Назад»: страница из кэша — сверить заказ заново, почта остаётся
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && link.o) { pay.disabled = false; pay.textContent = payLabel; load(); }
+  });
+
+  if (!link.o) {
+    state('Исправление оформления',
+      'Ссылку на оплату присылает бот Кладовой ГИПСР, когда проверит вашу работу. Откройте бота и ' +
+      'отправьте .docx на проверку (/check).',
+      { bot: BOT });
+    return;
+  }
+  load();
+})();
+
+</script>
+<noscript><p style="position:fixed;right:16px;bottom:16px;left:16px;margin:0;padding:12px 16px;color:#20211e;background:#fff;border:1px solid #645f57;border-radius:6px;text-align:center">Для оплаты нужен JavaScript. Или вернитесь в <a href="https://t.me/kladovoygipsrbot">бота Кладовой</a>.</p></noscript>
+<footer class="site-footer direct-footer"><div class="footer-main"><a class="brand" href="/"><span class="brand-mark">а.</span><span>Академический<br>Салон</span></a><p>Большая работа начинается<br>с понятной договорённости.</p><a class="family-link" href="https://studkladovaya.ru" target="_blank" rel="noopener"><span class="small-label">ЕЩЁ ОДИН НАШ ПРОЕКТ</span><strong>Кладовая ГИПСР ↗</strong><span>Расписание, материалы и жизнь института</span></a></div><div class="footer-links"><a href="benefits.html">Выгоды</a><a href="samples.html">Примеры</a><a href="knowledge.html">Библиотека</a><a href="prolog.html">Как это работает</a><a href="oferta.html">Оферта</a><a href="privacy.html">Конфиденциальность</a><a href="guarantees.html">Гарантии</a><a href="refunds.html">Возврат</a><a href="requisites.html">Реквизиты</a><a href="priyomnaya.html">Связаться</a></div><p class="footer-note">Работаем по согласованному заданию. Вы участвуете в содержательных решениях и проверяете результат. Условия, состав, цена и срок фиксируются до оплаты.</p></footer><script src="assets/js/salon-products.js?v=r297-db1263b0"></script><script src="assets/js/salon-direct.js?v=20260909direct1&amp;r=c5c996499f2377e4"></script><script src="assets/js/salon-reading.js?v=reading-20260924-v1&amp;r=44047cb58b4fda8e"></script><script src="assets/js/salon-experience.js?v=reading-20260924-v1&amp;r=6a12075d0acce860"></script><script src="assets/js/salon-shell.js?v=r317-b0d0cccc"></script><script src="assets/js/salon-ease.js?v=ease-20260924-v1&amp;r=83e9512c4b10f452"></script></body>
+</html>
